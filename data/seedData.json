@@ -1,0 +1,68 @@
+{
+  "users": [
+    { "name": "Admin User", "email": "admin@system.com", "role": "admin" },
+    { "name": "Dr. Cohen", "email": "cohen@staff.com", "role": "staff" }
+  ],
+  "checkTemplates": [
+    { 
+      "type": "בדיקות מעקב", 
+      "name": "בדיקת משקל ולחץ דם", 
+      "description": "מעקב שגרתי אצל אחות/רופא",
+      "weeksOffset": 4
+    },
+    { 
+      "type": "בדיקות מעקב", 
+      "name": "בדיקת דם ושתן", 
+      "description": "מעקב מדדי דם ושתן כלליים",
+      "weeksOffset": 8
+    },
+    { 
+      "type": "בדיקות מעקב", 
+      "name": "בדיקת CMA", 
+      "description": "צ'יפ גנטי",
+      "weeksOffset": 10
+    },
+    { 
+      "type": "בדיקות שליש ראשון", 
+      "name": "אולטראסאונד", 
+      "description": "בדיקה ראשונית",
+      "weeksOffset": 7
+    },
+    { 
+      "type": "בדיקות שליש ראשון", 
+      "name": "שקיפות עורפית", 
+      "description": "בדיקת סינון לגילוי סיכון מוגבר",
+      "weeksOffset": 12
+    },
+    { 
+      "type": "בדיקות שליש שני", 
+      "name": "חלבון עוברי", 
+      "description": "תבחין משולש",
+      "weeksOffset": 17
+    },
+    { 
+      "type": "בדיקות שליש שני", 
+      "name": "סקירת מערכות", 
+      "description": "בדיקת אולטראסאונד מקיפה",
+      "weeksOffset": 22
+    },
+    { 
+      "type": "בדיקות שליש שני", 
+      "name": "העמסת סוכר", 
+      "description": "בדיקת סוכרת",
+      "weeksOffset": 25
+    },
+    { 
+      "type": "בדיקות אבחנתיות", 
+      "name": "מי שפיר", 
+      "description": "בדיקה אבחנתית לזיהוי מומים",
+      "weeksOffset": 19
+    },
+    { 
+      "type": "בדיקות שליש שלישי", 
+      "name": "הערכת גדילה", 
+      "description": "אולטראסאונד להערכת משקל העובר",
+      "weeksOffset": 32
+    }
+  ]
+}
