@@ -1,13 +1,19 @@
+// services/authService.js
 import { User } from '../models/User.js';
+import { DoctorProfile } from '../models/DoctorProfile.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
 export const registerUser = async (userData) => {
-  const { name, email, password, role } = userData;
+  const { name, email, password, role, doctorCode} = userData;
   const salt = await bcrypt.genSalt(10);
   const hashedPassword = await bcrypt.hash(password, salt);
   
-  const user = new User({ name, email, password: hashedPassword, role });
+  const user = new User({ name, email, password: hashedPassword, role, idNumber });
+  // אם המשתמש הוא רופא, ניצור לו פרופיל עם הקוד שלו
+  if (role === 'doctor' && doctorCode) {
+    await DoctorProfile.create({ userId: user._id, doctorCode });
+  }
   return await user.save();
 };
 

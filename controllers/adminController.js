@@ -26,3 +26,36 @@ export const bulkCreateTemplates = async (req, res) => {
     res.status(400).json({ message: 'שגיאה בהוספת רשימת הבדיקות' });
   }
 };
+
+// --- פונקציות ניהול משתמשים חדשות לאדמין ---
+
+// צפייה בכל הרופאים במערכת
+export const getAllDoctors = async (req, res) => {
+  try {
+    const doctors = await userService.getUsersByRole('doctor');
+    res.json(doctors);
+  } catch (err) {
+    res.status(500).json({ message: 'שגיאה בשליפת רשימת רופאים' });
+  }
+};
+
+// צפייה בכל המטופלות של רופא ספציפי (האדמין בוחר רופא)
+export const getPatientsByDoctorId = async (req, res) => {
+  try {
+    const { doctorId } = req.params;
+    const patients = await patientService.getProfilesByDoctor(doctorId);
+    res.json(patients);
+  } catch (err) {
+    res.status(500).json({ message: 'שגיאה בשליפת מטופלות עבור רופא זה' });
+  }
+};
+
+// צפייה בכל המטופלות במערכת ללא קשר לרופא
+export const getAllPatients = async (req, res) => {
+  try {
+    const patients = await userService.getUsersByRole('patient');
+    res.json(patients);
+  } catch (err) {
+    res.status(500).json({ message: 'שגיאה בשליפת כלל המטופלות' });
+  }
+};

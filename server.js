@@ -5,15 +5,12 @@ import authRoutes from './routes/authRoutes.js';
 import medicalRoutes from './routes/medicalRoutes.js';
 import patientRoutes from './routes/patientRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
-import {seedDatabase} from './services/medicalService.js'
+import doctorRoutes from './routes/doctorRoutes.js'; // הוספת הנתיבים החדשים
 
 const app = express();
 
 // Connect Database
 connectDB();
-/*.then(() => {
-  seedDatabase(); // ירוץ פעם אחת כשהשרת עולה
-});*/
 
 // Middleware
 app.use(express.json());
@@ -23,8 +20,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/medical', medicalRoutes);
 app.use('/api/patient', patientRoutes);
 app.use('/api/admin', adminRoutes);
-
-
+app.use('/api/doctor', doctorRoutes); // רישום הנתיב לרופאים
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

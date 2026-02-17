@@ -1,7 +1,7 @@
 {
   "users": [
     { "name": "Admin User", "email": "admin@system.com", "role": "admin" },
-    { "name": "Dr. Cohen", "email": "cohen@staff.com", "role": "staff" }
+    { "name": "Dr. Cohen", "email": "cohen@staff.com", "role": "doctor" }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
   ],
   "checkTemplates": [
     { 

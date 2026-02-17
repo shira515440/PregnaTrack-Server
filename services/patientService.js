@@ -1,5 +1,6 @@
 import { PatientProfile } from '../models/PatientProfile.js';
 import * as medicalService from './medicalService.js';
+import * as doctorService from './doctorService.js'; // שימוש בסרוויס החדש
 
 // יצירה או עדכון של פרופיל מטופלת
 export const updateProfile = async (userId, data) => {
@@ -25,35 +26,16 @@ export const getProfile = async (userId) => {
   //.populate('userId', 'name email');
 };
 
-export const setupPatientProfile = async (userId, startDate) => {
-  // 1. יצירת/עדכון פרופיל המטופלת
+export const setupPatientProfile = async (userId, startDate, doctorCode) => {
+  const doctorProf = await doctorService.findDoctorByCode(doctorCode);
+  if (!doctorProf) throw new Error('קוד רופא לא נמצא במערכת');
+
   const profile = await PatientProfile.findOneAndUpdate(
     { userId },
-    { startDate },
+    { startDate, assignedDoctor: doctorProf.userId },
     { new: true, upsert: true }
   );
 
-  // 2. קריאה לסרוויס הרפואי כדי לייצר את הבדיקות האוטומטיות
   const checks = await medicalService.initializePatientChecks(userId, startDate);
-
   return { profile, checksCount: checks.length };
-};
-
-// שליפת כל הפרופילים שמשויכים לרופא ספציפי
-export const getProfilesByDoctor = async (doctorId) => {
-  return await PatientProfile.find({ assignedDoctor: doctorId }).populate('userId', 'name email');
-};
-
-// עדכון סטטוס כללי (למשל על ידי רופא)
-export const updatePatientStatus = async (userId, status) => {
-  return await PatientProfile.findOneAndUpdate(
-    { userId },
-    { currentStatus: status },
-    { new: true }
-  );
-};
-
-// מחיקת פרופיל (למקרה של הסרת מטופלת מהמערכת)
-export const deleteProfile = async (userId) => {
-  return await PatientProfile.findOneAndDelete({ userId });
 };
