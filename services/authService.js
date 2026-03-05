@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
 export const registerUser = async (userData) => {
-  const { name, email, password, role, doctorCode} = userData;
+  const { name, email, password, role, doctorCode, idNumber } = userData;
   const salt = await bcrypt.genSalt(10);
   const hashedPassword = await bcrypt.hash(password, salt);
   
@@ -14,7 +14,14 @@ export const registerUser = async (userData) => {
   if (role === 'doctor' && doctorCode) {
     await DoctorProfile.create({ userId: user._id, doctorCode });
   }
-  return await user.save();
+  const savedUser = await user.save();
+  return {
+    id: savedUser._id,
+    name: savedUser.name,
+    email: savedUser.email,
+    role: savedUser.role,
+    idNumber: savedUser.idNumber
+  };
 };
 
 export const loginUser = async (email, password) => {

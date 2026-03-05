@@ -1,5 +1,5 @@
 import express from 'express';
-import { createTemplate, getTemplatesgetAllDoctors, getAllPatients, } from '../controllers/adminController.js';
+import { createTemplate, getTemplates, getAllDoctors, getAllPatients, getPatientsByDoctorId } from '../controllers/adminController.js';
 import { protect, authorize } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
@@ -16,5 +16,6 @@ router.get('/templates', getTemplates);
 // ניהול וצפייה במשתמשים
 router.get('/doctors', getAllDoctors);
 router.get('/patients', getAllPatients);
+router.get('/doctors/:doctorId/patients', getPatientsByDoctorId);
 
 export default router;

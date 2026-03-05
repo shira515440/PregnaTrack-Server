@@ -39,3 +39,16 @@ export const setupPatientProfile = async (userId, startDate, doctorCode) => {
   const checks = await medicalService.initializePatientChecks(userId, startDate);
   return { profile, checksCount: checks.length };
 };
+
+export const getProfilesByDoctor = async (doctorId) => {
+  return await PatientProfile.find({ assignedDoctor: doctorId })
+    .populate('userId', 'name email idNumber');
+};
+
+export const updatePatientStatus = async (userId, status) => {
+  return await PatientProfile.findOneAndUpdate(
+    { userId },
+    { currentStatus: status },
+    { new: true }
+  );
+};

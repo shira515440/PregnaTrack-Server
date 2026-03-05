@@ -8,7 +8,7 @@ const router = express.Router();
 router.get('/', protect, authorize('admin'), getUsers);
 
 // רופא ואדמין יכולים לראות את רשימת המטופלות
-router.get('/patients', protect, authorize('staff', 'admin'), getPatients);
+router.get('/patients', protect, authorize('doctor', 'admin'), getPatients);
 
 // כל משתמש מחובר יכול לעדכן את הפרופיל שלו
 router.put('/me', protect, updateProfile);

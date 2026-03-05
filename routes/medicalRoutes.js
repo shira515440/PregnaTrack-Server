@@ -10,17 +10,17 @@ const router = express.Router();
 router.get('/my-checks', protect, authorize('patient'), getMyChecks);
 
 // נתיב לצוות רפואי להוספת בדיקה
-router.post('/', protect, authorize('staff', 'admin'), addCheck);
+router.post('/', protect, authorize('doctor', 'admin'), addCheck);
 
 // נתיב לעדכון בדיקה קיימת
-router.put('/:id', protect, authorize('staff', 'admin'), updateCheck);
+router.put('/:id', protect, authorize('doctor', 'admin'), updateCheck);
 
 router.post('/templates/bulk', protect, authorize('admin'), bulkCreateTemplates);
 
 // מאפשר לרופא לראות את כל הבדיקות של מטופלת מסוימת לפי ה-ID שלה
-router.get('/patient/:patientId', protect, authorize('staff', 'admin'), getPatientChecksForStaff);
+router.get('/patient/:patientId', protect, authorize('doctor', 'admin'), getPatientChecksForStaff);
 
 // מאפשר לצוות רפואי/אדמין למחוק בדיקה במידת הצורך
-router.delete('/:id', protect, authorize('staff', 'admin'), removeCheck);
+router.delete('/:id', protect, authorize('doctor', 'admin'), removeCheck);
 
 export default router;

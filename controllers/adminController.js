@@ -1,4 +1,6 @@
 import * as medicalService from '../services/medicalService.js';
+import * as userService from '../services/userService.js';
+import * as patientService from '../services/patientService.js';
 
 export const createTemplate = async (req, res) => {
   try {

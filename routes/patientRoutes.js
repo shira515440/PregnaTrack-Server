@@ -14,4 +14,5 @@ router.post('/note', protect, authorize('patient'), addNote);
 // 3.
 router.post('/setup', protect, authorize('patient'), setupProfile);
 
+export default router;
 

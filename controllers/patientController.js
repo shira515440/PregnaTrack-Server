@@ -21,14 +21,17 @@ export const addNote = async (req, res) => {
 
 export const setupProfile = async (req, res) => {
   try {
-    const { startDate } = req.body;
+    const { startDate, doctorCode } = req.body;
 
     if (!startDate) {
       return res.status(400).json({ message: 'יש לספק תאריך תחילת מעקב' });
     }
+    if (!doctorCode) {
+      return res.status(400).json({ message: 'יש לספק קוד רופא' });
+    }
 
     // הפעלת השירות
-const result = await patientService.setupPatientProfile(req.user.id, startDate);
+    const result = await patientService.setupPatientProfile(req.user.id, startDate, doctorCode);
     res.status(201).json({
       message: 'פרופיל הוקם בהצלחה ותוכנית בדיקות נוצרה',
       data: result
